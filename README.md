@@ -350,7 +350,7 @@ export default {
 
 ## Compatibility
 
-- Node.js 22.15 or later. CI runs the latest 22, 24 and 26. Windows is not tested.
+- Node.js 22.15 or later. CI runs the latest 22 and 24, and Node 26.15.1. Windows is not tested.
 - OpenTelemetry JS 2.x: `@opentelemetry/sdk-node` `^0.223.0`, `@opentelemetry/core` `^2.12.0` and
   `@opentelemetry/auto-instrumentations-node` `^0.81.0`, with `@opentelemetry/api`
   `>=1.9.1 <1.10.0`.

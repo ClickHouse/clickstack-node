@@ -49,7 +49,9 @@ jobs:
             args: ""
           - node: "24"
             args: --coverage
-          - node: "26"
+          # Node 26.0.0 through 26.15.0 are affected by CVE-2026-143945 (JSON.parse). Stay on the
+          # patched release instead of the floating major.
+          - node: "26.15.1"
             args: ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,8 +80,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node 22 and 26 run the fixtures in the later end-to-end passes; the .nvmrc version runs the
-      # rest.
+      # Node 22 and 26.15.1 run the fixtures in the later end-to-end passes; the .nvmrc version runs
+      # the rest. Node 26 is pinned to 26.15.1 because 26.0.0 through 26.15.0 are affected by
+      # CVE-2026-143945 (JSON.parse).
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
@@ -88,7 +91,7 @@ jobs:
         run: echo "path=$(command -v node)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "26"
+          node-version: "26.15.1"
           package-manager-cache: false
       - id: node26
         run: echo "path=$(command -v node)" >> "$GITHUB_OUTPUT"
@@ -106,7 +109,7 @@ jobs:
         env:
           CLICKSTACK_TEST_NODE: ${{ steps.node22.outputs.path }}
         run: npm run test:e2e
-      - name: The same with the fixtures on Node 26
+      - name: The same with the fixtures on Node 26.15.1
         env:
           CLICKSTACK_TEST_NODE: ${{ steps.node26.outputs.path }}
         run: npm run test:e2e

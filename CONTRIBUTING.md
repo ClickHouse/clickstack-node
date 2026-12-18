@@ -15,10 +15,10 @@ with coverage, the build, package checks, and end-to-end tests that run the buil
 processes against a collector in Docker. `npm run format` fixes formatting. Add new words for the
 spell check to `cspell.config.yaml`.
 
-CI also runs the unit tests on Node 22 and 26, and the end-to-end fixtures on Node 22 and 26 by
-setting `CLICKSTACK_TEST_NODE` to another `node` binary. `devEngines` in `package.json` makes npm
-refuse to run on Node 22, so install on the `.nvmrc` version and call `./node_modules/.bin/vitest`
-directly.
+CI also runs the unit tests on Node 22 and 26.15.1, and the end-to-end fixtures on Node 22 and
+26.15.1 by setting `CLICKSTACK_TEST_NODE` to another `node` binary. `devEngines` in `package.json`
+makes npm refuse to run on Node 22, so install on the `.nvmrc` version and call
+`./node_modules/.bin/vitest` directly.
 
 ## Releasing
 
